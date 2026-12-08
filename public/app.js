@@ -106,5 +106,11 @@
   [currencyEl, payAmount, hoursPerWeek, weeksPerYear, otHours, retirePct, taxPct].forEach((el) =>
     el.addEventListener("input", calculate)
   );
+
+  const qp = new URLSearchParams(window.location.search);
+  const qHourly = qp.get("hourly");
+  if (qHourly && !isNaN(Number(qHourly))) {
+    payAmount.value = qHourly;
+  }
   calculate();
 })();
